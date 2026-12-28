@@ -27,6 +27,11 @@ Additionally, there are libraries to read the generated package-list file from t
 See the [documentation](Documentation/README.md) for installation, usage, build integration, output formats, Swift libraries and migration guides.
 
 
+## Development
+
+Open `swift-package-list.xcworkspace` in Xcode to use the shared development schemes. Xcode may still generate schemes for the package’s products in dependent applications.
+
+
 ## License
 
 Swift Package List is available under the MIT license. See the [LICENSE](LICENSE) file for more info.

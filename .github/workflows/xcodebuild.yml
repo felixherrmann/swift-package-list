@@ -11,7 +11,7 @@ on:
       - 'Sources/**'
       - 'Plugins/**'
       - 'Tests/**'
-      - '.swiftpm/xcode/**'
+      - 'swift-package-list.xcworkspace/**'
       - '.github/workflows/xcodebuild.yml'
   pull_request:
     branches:
@@ -23,7 +23,7 @@ on:
       - 'Sources/**'
       - 'Plugins/**'
       - 'Tests/**'
-      - '.swiftpm/xcode/**'
+      - 'swift-package-list.xcworkspace/**'
       - '.github/workflows/xcodebuild.yml'
   workflow_dispatch:
 
@@ -50,6 +50,7 @@ jobs:
       - name: Build Executable
         run: |
           xcodebuild \
+          -workspace swift-package-list.xcworkspace \
           -scheme swift-package-list \
           -destination 'platform=macOS' \
           build
@@ -79,11 +80,13 @@ jobs:
       - name: Build SwiftPackageList
         run: |
           xcodebuild \
+          -workspace swift-package-list.xcworkspace \
           -scheme SwiftPackageList \
           -destination '${{ matrix.destination }}'
       - name: Build SwiftPackageListUI
         run: |
           xcodebuild \
+          -workspace swift-package-list.xcworkspace \
           -scheme SwiftPackageListUI \
           -destination '${{ matrix.destination }}'
 
@@ -108,6 +111,7 @@ jobs:
       - name: Run tests
         run: |
           xcodebuild \
+          -workspace swift-package-list.xcworkspace \
           -scheme swift-package-list-Package \
           -destination 'platform=macOS' \
           test
